@@ -1,15 +1,15 @@
 /* ═══════════════════════════════════════════════════
    riesgo_cache.js  -  Grupo Elyon
-   Generado por update_riesgo_cache.py el 30/11/2026 11:01
+   Generado por update_riesgo_cache.py el 30/11/2026 13:01
    Fuente: Rava Bursátil
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════════════════════════════ */
 window.RIESGO_CACHE = {
-  updated: "2026-11-30T11:01:49",
+  updated: "2026-11-30T13:01:45",
   source: "Rava Bursátil",
   fecha: "2026-11-30",
-  valor: 904,
-  varDia: -5.83,
+  valor: 971,
+  varDia: 1.15,
   serie: [
     ["2025-12-01", 648],
     ["2025-12-02", 647],
@@ -271,6 +271,6 @@ window.RIESGO_CACHE = {
     ["2026-11-25", 1067],
     ["2026-11-26", 1067],
     ["2026-11-27", 960],
-    ["2026-11-30", 904]
+    ["2026-11-30", 971]
   ]
 };
