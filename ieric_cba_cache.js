@@ -1,6 +1,6 @@
 /* ═══════════════════════════
    ieric_cba_cache.js  -  Grupo Elyon
-   Generado por update_ieric_cba_cache.py el 27/11/2026 16:31
+   Generado por update_ieric_cba_cache.py el 30/11/2026 11:04
    Fuente: IERIC - series estadisticas de la provincia de Cordoba
    https://www.ieric.org.ar/series_estadisticas/cordoba/
 
@@ -14,16 +14,16 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.IERIC_CBA_CACHE = {
-  updated: "2026-11-27T16:31:23",
+  updated: "2026-11-30T11:04:20",
   source: "IERIC - Instituto de Estadistica y Registro de la Industria de la Construccion",
   pagina: "https://www.ieric.org.ar/series_estadisticas/cordoba/",
   puestos: {
     titulo: "Construcción. Puestos de trabajo registrados. Provincia de Córdoba. Desde Junio de 2007 en adelante (en cantidad de puestos y var. %)",
     unidad: "puestos",
-    hasta: "2026-08",
+    hasta: "2026-09",
     provisorio: true,
     fuente: "Elaboración IERIC en base a datos de OSPECON y Seguro de Vida Obligatorio",
-    archivo: "https://www.ieric.org.ar/wp-content/uploads/2026/10/Puestos-de-trabajo-Cordoba-SC.xls",
+    archivo: "https://www.ieric.org.ar/wp-content/uploads/2026/11/Puestos-de-trabajo-Cordoba-SC.xls",
     notas: ["el dato del último mes es provisorio"],
     serie: [
       ["2007-06-01",30688,419957,null,null,null,null,null,null],
@@ -256,16 +256,17 @@ window.IERIC_CBA_CACHE = {
       ["2026-05-01",28227,356566,0.9766,10.8898,2.0854,-0.6099,0.1162,0.5496],
       ["2026-06-01",28521,356544,1.0416,11.219,2.587,-0.0062,0.676,0.5566],
       ["2026-07-01",27476,352965,-3.664,6.5085,2.7923,-1.0038,-0.8472,0.4824],
-      ["2026-08-01",28398.8927,358757.0374,3.3589,8.0422,3.0581,1.641,0.6368,0.4902]
+      ["2026-08-01",28360,358449,3.2174,7.8942,3.0506,1.5537,0.5504,0.4858],
+      ["2026-09-01",29359.9813,365795.7291,3.526,9.8144,3.382,2.0496,1.505,0.5351]
     ]
   },
   salario: {
     titulo: "Construcción. Salario promedio mensual de los trabajadores registrados. Provincia de Córdoba . Desde Enero de 2005 en adelante (en pesos y % de var)",
     unidad: "pesos por mes",
-    hasta: "2026-08",
+    hasta: "2026-09",
     provisorio: true,
     fuente: "Elaboración IERIC en base a datos de OSPECON y Seguro de Vida Obligatorio",
-    archivo: "https://www.ieric.org.ar/wp-content/uploads/2026/10/Salario-Promedio-Cordoba-SC.xls",
+    archivo: "https://www.ieric.org.ar/wp-content/uploads/2026/11/Salario-Promedio-Cordoba-SC.xls",
     notas: ["el dato del último mes es provisorio"],
     serie: [
       ["2007-06-01",1639.5569,1948.4673,null,null,null,null,null,null],
@@ -498,7 +499,8 @@ window.IERIC_CBA_CACHE = {
       ["2026-05-01",1176357.64,1389418.69,0.4813,31.7333,42.4719,-2.4364,32.7537,40.6635],
       ["2026-06-01",1751109.87,2078377.51,48.8586,38.198,42.0641,49.5861,38.8543,40.4937],
       ["2026-07-01",1287406.85,1492150.59,-26.4805,37.7016,41.7772,-28.206,37.3412,40.2926],
-      ["2026-08-01",1344367.4699,1559484.2441,4.4244,44.2782,41.9311,4.5125,43.5887,40.4902]
+      ["2026-08-01",1341704.91,1544153.21,4.2176,43.9924,41.9135,3.4851,42.1771,40.4056],
+      ["2026-09-01",1389916.3037,1620187.676,3.5933,47.682,42.2509,4.924,47.968,40.8365]
     ]
   },
   empresas: {
