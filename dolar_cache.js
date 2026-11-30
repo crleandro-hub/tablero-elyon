@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    dolar_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-11-30T15:03:53
+   Generado: 2026-11-30T17:03:51
    Respaldo del tipo de cambio. El tablero pide los valores EN VIVO a
    dolarapi.com en cada carga; esto se usa solo si esa consulta falla,
    para no dejar las tarjetas en N/D.
@@ -8,13 +8,13 @@
 ----------------------------------------------------------------- */
 window.DOLAR_CACHE = {
   blue: { compra: 1660.0, venta: 1680.0, fecha: "2026-11-30" },
-  ccl: { compra: 1748.5, venta: 1749.1, fecha: "2026-11-30" },
-  cripto: { compra: 1741.35, venta: 1750.01, fecha: "2026-11-30" },
+  ccl: { compra: 1749.3, venta: 1752.6, fecha: "2026-11-30" },
+  cripto: { compra: 1732.88, venta: 1744.65, fecha: "2026-11-30" },
   euroBlue: { compra: 1824.0, venta: 1846.0, fecha: "2026-11-30", ventaAnt: 1863.0, fechaAnt: "2026-11-27", varDia: -0.91 },
   euroOficial: { compra: 1736.0, venta: 1791.0, fecha: "2026-11-30", ventaAnt: 1786.0, fechaAnt: "2026-11-27", varDia: 0.28 },
   mayorista: { compra: 1601.0, venta: 1610.0, fecha: "2026-11-30" },
-  mep: { compra: 1652.8, venta: 1655.3, fecha: "2026-11-30" },
+  mep: { compra: 1652.3, venta: 1668.4, fecha: "2026-11-30" },
   oficial: { compra: 1580.0, venta: 1630.0, fecha: "2026-11-30" },
   fuente: "dolarapi.com · bluelytics",
-  updated: "2026-11-30T15:03:53"
+  updated: "2026-11-30T17:03:51"
 };
