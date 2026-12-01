@@ -1,12 +1,12 @@
 /* ═══════════════════════════
    isac_cache.js  -  Grupo Elyon
-   Generado por update_isac_cache.py el 30/11/2026 11:04
+   Generado por update_isac_cache.py el 01/12/2026 11:04
    Fuente: INDEC via apis.datos.gob.ar (SSPM)
    NO editar a mano: se pisa en cada corrida.
    (Empleo y permisos salen del PDF que haya en la carpeta isac)
 ═══════════════════════════ */
 window.ISAC_CACHE = {
-  updated: "2026-11-30T11:04:08",
+  updated: "2026-12-01T11:04:43",
   source: "INDEC via apis.datos.gob.ar (SSPM)",
   hasta: "2026-09",
   delInforme: [],
