@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    acciones_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-01T11:04:34
+   Generado: 2026-12-01T13:03:50
    Las 3 mayores subas y las 3 mayores bajas del PANEL LIDER del
    Merval en la rueda. Fuente: data912 (panel de BYMA).
    pct = variacion % contra el cierre anterior
@@ -10,41 +10,41 @@
 ----------------------------------------------------------------- */
 window.ACCIONES_CACHE = {
   mejores: [
-    { symbol: "CVH", nombre: "Cablevisión Holding", precio: 8890.0, pct: 5.33 },
-    { symbol: "YPFD", nombre: "YPF", precio: 6140.0, pct: 4.95 },
-    { symbol: "COME", nombre: "Sociedad Comercial del Plata", precio: 38.19, pct: 4.4 }
+    { symbol: "YPFD", nombre: "YPF", precio: 6135.0, pct: 4.87 },
+    { symbol: "COME", nombre: "Sociedad Comercial del Plata", precio: 38.07, pct: 4.07 },
+    { symbol: "TRAN", nombre: "Transener", precio: 2750.0, pct: 2.61 }
   ],
   peores: [
-    { symbol: "MIRG", nombre: "Mirgor", precio: 1740.0, pct: -1.41 },
-    { symbol: "SUPV", nombre: "Grupo Supervielle", precio: 1859.0, pct: -0.26 },
-    { symbol: "GGAL", nombre: "Grupo Galicia", precio: 5145.0, pct: 0.19 }
+    { symbol: "SUPV", nombre: "Grupo Supervielle", precio: 1783.0, pct: -4.34 },
+    { symbol: "BBAR", nombre: "Banco Francés", precio: 5420.0, pct: -3.64 },
+    { symbol: "GGAL", nombre: "Grupo Galicia", precio: 4965.0, pct: -3.31 }
   ],
   todas: [
-    { symbol: "CVH", nombre: "Cablevisión Holding", precio: 8890.0, pct: 5.33 },
-    { symbol: "YPFD", nombre: "YPF", precio: 6140.0, pct: 4.95 },
-    { symbol: "COME", nombre: "Sociedad Comercial del Plata", precio: 38.19, pct: 4.4 },
-    { symbol: "EDN", nombre: "Edenor", precio: 1244.0, pct: 3.32 },
-    { symbol: "TGSU2", nombre: "Transportadora Gas del Sur", precio: 7530.0, pct: 2.17 },
-    { symbol: "PAMP", nombre: "Pampa Energía", precio: 4627.5, pct: 1.81 },
-    { symbol: "CEPU", nombre: "Central Puerto", precio: 1986.0, pct: 1.63 },
-    { symbol: "ALUA", nombre: "Aluar", precio: 866.5, pct: 1.52 },
-    { symbol: "IRSA", nombre: "IRSA", precio: 2015.0, pct: 1.51 },
-    { symbol: "BYMA", nombre: "BYMA", precio: 205.25, pct: 1.48 },
-    { symbol: "CRES", nombre: "Cresud", precio: 1516.0, pct: 1.26 },
-    { symbol: "METR", nombre: "Metrogas", precio: 1932.0, pct: 1.04 },
-    { symbol: "TGNO4", nombre: "Transportadora Gas del Norte", precio: 2725.0, pct: 0.73 },
-    { symbol: "TXAR", nombre: "Ternium Argentina", precio: 695.0, pct: 0.72 },
-    { symbol: "VALO", nombre: "Grupo Financiero Valores", precio: 506.5, pct: 0.59 },
-    { symbol: "TECO2", nombre: "Telecom", precio: 3752.5, pct: 0.46 },
-    { symbol: "TRAN", nombre: "Transener", precio: 2692.5, pct: 0.46 },
-    { symbol: "BMA", nombre: "Banco Macro", precio: 9725.0, pct: 0.36 },
-    { symbol: "LOMA", nombre: "Loma Negra", precio: 3100.0, pct: 0.32 },
-    { symbol: "BBAR", nombre: "Banco Francés", precio: 5640.0, pct: 0.26 },
-    { symbol: "GGAL", nombre: "Grupo Galicia", precio: 5145.0, pct: 0.19 },
-    { symbol: "SUPV", nombre: "Grupo Supervielle", precio: 1859.0, pct: -0.26 },
-    { symbol: "MIRG", nombre: "Mirgor", precio: 1740.0, pct: -1.41 }
+    { symbol: "YPFD", nombre: "YPF", precio: 6135.0, pct: 4.87 },
+    { symbol: "COME", nombre: "Sociedad Comercial del Plata", precio: 38.07, pct: 4.07 },
+    { symbol: "TRAN", nombre: "Transener", precio: 2750.0, pct: 2.61 },
+    { symbol: "TGSU2", nombre: "Transportadora Gas del Sur", precio: 7510.0, pct: 1.89 },
+    { symbol: "CVH", nombre: "Cablevisión Holding", precio: 8550.0, pct: 1.3 },
+    { symbol: "PAMP", nombre: "Pampa Energía", precio: 4585.0, pct: 0.88 },
+    { symbol: "BYMA", nombre: "BYMA", precio: 202.5, pct: 0.12 },
+    { symbol: "CRES", nombre: "Cresud", precio: 1498.0, pct: 0.06 },
+    { symbol: "VALO", nombre: "Grupo Financiero Valores", precio: 503.0, pct: -0.09 },
+    { symbol: "CEPU", nombre: "Central Puerto", precio: 1952.0, pct: -0.1 },
+    { symbol: "TXAR", nombre: "Ternium Argentina", precio: 687.0, pct: -0.43 },
+    { symbol: "IRSA", nombre: "IRSA", precio: 1975.0, pct: -0.5 },
+    { symbol: "TECO2", nombre: "Telecom", precio: 3705.0, pct: -0.8 },
+    { symbol: "ALUA", nombre: "Aluar", precio: 844.0, pct: -1.11 },
+    { symbol: "METR", nombre: "Metrogas", precio: 1885.0, pct: -1.41 },
+    { symbol: "LOMA", nombre: "Loma Negra", precio: 3045.0, pct: -1.45 },
+    { symbol: "TGNO4", nombre: "Transportadora Gas del Norte", precio: 2662.5, pct: -1.57 },
+    { symbol: "MIRG", nombre: "Mirgor", precio: 1720.0, pct: -2.54 },
+    { symbol: "BMA", nombre: "Banco Macro", precio: 9440.0, pct: -2.57 },
+    { symbol: "EDN", nombre: "Edenor", precio: 1166.0, pct: -3.15 },
+    { symbol: "GGAL", nombre: "Grupo Galicia", precio: 4965.0, pct: -3.31 },
+    { symbol: "BBAR", nombre: "Banco Francés", precio: 5420.0, pct: -3.64 },
+    { symbol: "SUPV", nombre: "Grupo Supervielle", precio: 1783.0, pct: -4.34 }
   ],
   panel: 23,
   fuente: "Panel líder · BYMA vía data912",
-  updated: "2026-12-01T11:04:34"
+  updated: "2026-12-01T13:03:50"
 };
