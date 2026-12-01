@@ -1,4 +1,4 @@
-<!-- Version autocontenida generada por build_publicar.py el 01/12/2026 13:03 - datos embebidos, no depende de archivos externos -->
+<!-- Version autocontenida generada por build_publicar.py el 01/12/2026 17:30 - datos embebidos, no depende de archivos externos -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -1099,6 +1099,9 @@ body {
       </div>
       <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:16px;"
            id="sal-uocra-kpis"></div>
+      <div id="sal-uocra-atraso" style="display:none;font-size:10.5px;color:var(--ambar);line-height:1.65;
+           background:var(--gris-osc);border:1px solid var(--gris-brd);border-left:3px solid var(--ambar);
+           border-radius:8px;padding:11px 14px;margin:-6px 0 16px;"></div>
       <div id="sal-uocra-nota" style="display:none;font-size:10.5px;color:var(--gris-txt);line-height:1.65;
            background:var(--gris-osc);border:1px solid var(--gris-brd);border-left:3px solid var(--rojo);
            border-radius:8px;padding:11px 14px;margin:-6px 0 16px;"></div>
@@ -9658,7 +9661,51 @@ function _pintarSalKpis() {
   }).join('');
 
   _pintarSalNota(huboCorreccion, ultima, prevMes, filaIA);
+  _pintarSalAtraso(ym);
   return true;
+}
+
+/* ── Antiguedad de la escala ──────────────────────────────────────────
+   Es el unico dato del tablero que NO baja ningun script: las paritarias
+   salen en PDF y se cargan a mano en salarios_cache.js. El problema es que,
+   visto desde afuera, una escala que no se mueve y una escala que nadie
+   actualizo se ven igual, y lo segundo es un error que hay que corregir.
+
+   Por eso, cuando el ultimo mes cargado queda atras del mes en curso y no
+   hay meses futuros ya pactados, la seccion lo dice. Con meses futuros
+   cargados no avisa nada: ahi el escalonamiento se conoce de antemano y que
+   el grafico termine en el mes corriente es lo correcto. */
+function _pintarSalAtraso(ym) {
+  const el = document.getElementById('sal-uocra-atraso');
+  if (!el) return;
+
+  const u = window.SALARIOS_CACHE && window.SALARIOS_CACHE.uocra;
+  const serie = (u && u.serie) || [];
+  const pactados = serie.filter(r => r[0] > ym).length;
+
+  const hoy = new Date();
+  const atraso = (hoy.getFullYear() - +ym.slice(0, 4)) * 12
+               + (hoy.getMonth() + 1 - +ym.slice(5, 7));
+
+  if (pactados > 0 || atraso < 1) {
+    el.style.display = 'none';
+    el.innerHTML = '';
+    return;
+  }
+
+  const meses = atraso === 1 ? 'un mes' : atraso + ' meses';
+  el.style.display = '';
+  el.innerHTML =
+      '\u26a0 <strong>Esta escala se carga a mano</strong>, no la baja ningún script: '
+    + 'las paritarias salen en PDF y no hay fuente automática confiable. '
+    + 'La última cargada es la de <strong>' + fmtMes(ym + '-01') + '</strong>, '
+    + 'o sea que el acuerdo vigente no tiene aumentos pactados más allá de ese mes '
+    + '(hace ' + meses + ').<br>'
+    + 'Mientras UOCRA no homologue un acuerdo nuevo, ese es el jornal que corre. '
+    + 'Si ya lo firmó, falta cargarlo: se agrega una fila al final de '
+    + '<code style="color:#bbb;">uocra.serie</code> en '
+    + '<code style="color:#bbb;">salarios_cache.js</code>'
+    + (u && u.actualizado ? ' · última edición ' + u.actualizado : '') + '.';
 }
 
 /* Aclara, cuando hace falta, por que el basico subio mas que la paritaria */

@@ -458,6 +458,48 @@ def revisar_html():
             ok("%s tiene los %d caches embebidos" % (salida, len(embebidos)))
 
 
+def revisar_escala_uocra():
+    """La escala de UOCRA se carga a mano, asi que el control de frescura por
+    fecha de archivo no sirve: el archivo puede estar recien tocado y la serie
+    terminar tres meses atras. Lo que importa es hasta que mes llega.
+
+    No frena la publicacion: que la escala termine en el mes pasado puede ser
+    perfectamente correcto (el acuerdo se agoto y no hay uno nuevo). Es un
+    recordatorio para mirar si salio una paritaria nueva."""
+    print("\n> salarios_cache.js - escala UOCRA")
+    ruta = os.path.join(BASE_DIR, "salarios_cache.js")
+    if not os.path.exists(ruta):
+        err("falta salarios_cache.js")
+        return
+    txt = open(ruta, encoding="utf-8").read()
+
+    meses = sorted(set(re.findall(r'\["(\d{4}-\d{2})"\s*,', txt)))
+    if not meses:
+        err("no se pudo leer ningun mes de la serie de UOCRA")
+        return
+
+    hoy = datetime.now()
+    actual = "%04d-%02d" % (hoy.year, hoy.month)
+    futuros = [m for m in meses if m > actual]
+    ultimo = meses[-1]
+
+    if futuros:
+        ok("escala hasta %s · %d mes(es) ya pactado(s) por delante"
+           % (ultimo, len(futuros)))
+        return
+
+    atraso = ((hoy.year - int(ultimo[:4])) * 12) + (hoy.month - int(ultimo[5:7]))
+    if atraso <= 0:
+        ok("escala al dia (hasta %s)" % ultimo)
+    elif atraso == 1:
+        ok("escala hasta %s · el acuerdo no llega al mes en curso; "
+           "revisar si UOCRA homologo uno nuevo" % ultimo)
+    else:
+        avi("la escala de UOCRA termina en %s, %d meses atras. Si hubo "
+            "paritaria nueva hay que cargarla a mano en salarios_cache.js"
+            % (ultimo, atraso))
+
+
 def main():
     print("=" * 62)
     print(" VERIFICACION DEL TABLERO — %s" % datetime.now().strftime("%d/%m/%Y %H:%M"))
@@ -465,6 +507,7 @@ def main():
 
     for archivo in FRESCURA:
         revisar_cache(archivo)
+    revisar_escala_uocra()
     revisar_html()
 
     print("\n" + "=" * 62)
