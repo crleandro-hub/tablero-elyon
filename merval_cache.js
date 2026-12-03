@@ -1,20 +1,20 @@
 /* -----------------------------------------------------------------
    merval_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-02T17:01:35
+   Generado: 2026-12-03T11:01:48
    ars = indice S&P Merval en pesos (cierre diario)
    usd = indice en pesos dividido el CCL de la misma rueda
    serie = [fecha, merval_ars, merval_usd] de los ultimos 5 años
 ----------------------------------------------------------------- */
 window.MERVAL_CACHE = {
-  fecha: "2026-12-02",
-  ars: 2406999.81,
-  arsVar: -2.9375,
-  usd: 1381.03,
-  usdVar: -2.3974,
+  fecha: "2026-12-03",
+  ars: 2350741.69,
+  arsVar: -2.3373,
+  usd: 1348.75,
+  usdVar: null,
   ccl: 1742.9,
   cclFecha: "2026-12-02",
   fuente: "S&P Merval · BYMA · merval_cache.js",
-  updated: "2026-12-02T17:01:35",
+  updated: "2026-12-03T11:01:48",
   serie: [
     ["2021-11-08",96045.0,527.84],
     ["2021-11-09",94381.0,516.99],
@@ -1251,6 +1251,7 @@ window.MERVAL_CACHE = {
     ["2026-11-27",2461756.54,1392.47],
     ["2026-11-30",2406512.64,1374.13],
     ["2026-12-01",2479844.49,1414.95],
-    ["2026-12-02",2406999.81,1381.03]
+    ["2026-12-02",2406999.81,1381.03],
+    ["2026-12-03",2350741.69,1348.75]
   ]
 };
