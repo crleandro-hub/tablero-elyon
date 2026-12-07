@@ -1,12 +1,12 @@
 /* ═══════════════════════════
    rgp_cba_cache.js  -  Grupo Elyon
-   Generado por update_rgp_cba_cache.py el 04/12/2026 11:04
+   Generado por update_rgp_cba_cache.py el 07/12/2026 11:04
    Fuente: Registro General de la Provincia de Cordoba (via datos abiertos de Cordoba)
    Documentos INGRESADOS al Registro, no escrituras firmadas.
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.RGP_CBA_CACHE = {
-  updated: "2026-12-04T11:04:10",
+  updated: "2026-12-07T11:04:16",
   source: "Registro General de la Provincia de Cordoba",
   hasta: "2026-10",
   transferencias: [
