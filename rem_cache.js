@@ -8,8 +8,7 @@
    tcnIa  = devaluacion % i.a. esperada a dic contra dic anterior
 ----------------------------------------------------------------- */
 window.REM_CACHE = {
-  chequeado: "2026-12-09T11:01:49",
-  aviso: null,
+  chequeado: "2026-12-10T11:22:53",
   m12: 23.5,
   anual: 31.08,
   mensual: 1.8,

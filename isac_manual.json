@@ -10,10 +10,10 @@
     "Formato empleo:   [fecha, puestos de trabajo]",
     "Formato permisos: [fecha, superficie autorizada m2, cantidad de permisos]"
   ],
-  "fuente": "INDEC, Indicadores de coyuntura de la actividad de la construccion (cuadros 3 y 4), leido de isac_11_26F4E69BED3F.pdf",
-  "informe": "isac_11_26F4E69BED3F.pdf",
+  "fuente": "INDEC, Indicadores de coyuntura de la actividad de la construccion (cuadros 3 y 4), leido de isac_12_26844EEEE492.pdf",
+  "informe": "isac_12_26844EEEE492.pdf",
   "empleo": {
-    "hasta": "2026-08",
+    "hasta": "2026-09",
     "serie": [
       [
         "2025-01-01",
@@ -49,56 +49,60 @@
       ],
       [
         "2025-09-01",
-        378707
+        378775
       ],
       [
         "2025-10-01",
-        381178
+        381250
       ],
       [
         "2025-11-01",
-        377879
+        377961
       ],
       [
         "2025-12-01",
-        369520
+        369614
       ],
       [
         "2026-01-01",
-        373822
+        373917
       ],
       [
         "2026-02-01",
-        374102
+        374197
       ],
       [
         "2026-03-01",
-        379794
+        380056
       ],
       [
         "2026-04-01",
-        375749
+        376026
       ],
       [
         "2026-05-01",
-        376493
+        374818
       ],
       [
         "2026-06-01",
-        378532
+        377096
       ],
       [
         "2026-07-01",
-        379912
+        378504
       ],
       [
         "2026-08-01",
-        382669
+        381292
+      ],
+      [
+        "2026-09-01",
+        387733
       ]
     ]
   },
   "permisos": {
-    "hasta": "2026-08",
+    "hasta": "2026-09",
     "municipios": 246,
     "serie": [
       [
@@ -200,6 +204,11 @@
         "2026-08-01",
         1292308,
         4707
+      ],
+      [
+        "2026-09-01",
+        1254230,
+        5174
       ]
     ]
   }

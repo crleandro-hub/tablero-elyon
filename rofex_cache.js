@@ -1,25 +1,25 @@
 /* -----------------------------------------------------------------
    rofex_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-09T17:03:50
+   Generado: 2026-12-10T11:25:07
    Curva de dolar futuro (contratos DLR) de Matba Rofex.
    precio = precio de ajuste (settlement) de la rueda
    varPct = variacion % contra el ajuste anterior
    tna    = tasa nominal anual implicita en el contrato
 ----------------------------------------------------------------- */
 window.ROFEX_CACHE = {
-  rueda: "2026-12-04",
+  rueda: "2026-12-09",
   curva: [
-    { periodo: "2026-12", etiqueta: "dic-26", precio: 1640.5, varPct: 0.09, tna: 16.89 },
-    { periodo: "2027-01", etiqueta: "ene-27", precio: 1675.5, varPct: 0.15, tna: 21.91 },
-    { periodo: "2027-02", etiqueta: "feb-27", precio: 1710.5, varPct: 0.21, tna: 23.99 },
-    { periodo: "2027-03", etiqueta: "mar-27", precio: 1750.5, varPct: 0.32, tna: 24.92 },
-    { periodo: "2027-04", etiqueta: "abr-27", precio: 1785.5, varPct: 0.14, tna: 25.2 },
-    { periodo: "2027-05", etiqueta: "may-27", precio: 1828.5, varPct: 0.44, tna: 26.25 },
-    { periodo: "2027-06", etiqueta: "jun-27", precio: 1869.0, varPct: 0.56, tna: 26.85 },
-    { periodo: "2027-07", etiqueta: "jul-27", precio: 1906.5, varPct: 0.34, tna: 27.01 },
-    { periodo: "2027-08", etiqueta: "ago-27", precio: 1955.0, varPct: 0.46, tna: 27.85 },
-    { periodo: "2027-09", etiqueta: "sep-27", precio: 2015.0, varPct: 0.95, tna: 29.57 }
+    { periodo: "2026-12", etiqueta: "dic-26", precio: 1639.5, varPct: -0.06, tna: 15.51 },
+    { periodo: "2027-01", etiqueta: "ene-27", precio: 1675.5, varPct: 0.0, tna: 22.24 },
+    { periodo: "2027-02", etiqueta: "feb-27", precio: 1710.5, varPct: 0.0, tna: 24.31 },
+    { periodo: "2027-03", etiqueta: "mar-27", precio: 1750.5, varPct: 0.0, tna: 25.17 },
+    { periodo: "2027-04", etiqueta: "abr-27", precio: 1788.5, varPct: 0.17, tna: 25.86 },
+    { periodo: "2027-05", etiqueta: "may-27", precio: 1829.5, varPct: 0.05, tna: 26.55 },
+    { periodo: "2027-06", etiqueta: "jun-27", precio: 1867.0, varPct: -0.11, tna: 26.78 },
+    { periodo: "2027-07", etiqueta: "jul-27", precio: 1908.5, varPct: 0.1, tna: 27.33 },
+    { periodo: "2027-08", etiqueta: "ago-27", precio: 1958.0, varPct: 0.15, tna: 28.23 },
+    { periodo: "2027-09", etiqueta: "sep-27", precio: 2023.0, varPct: 0.4, tna: 30.3 }
   ],
   fuente: "Dólar futuro · Matba Rofex",
-  updated: "2026-12-09T17:03:50"
+  updated: "2026-12-10T11:25:07"
 };
