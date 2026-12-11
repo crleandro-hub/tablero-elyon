@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    rofex_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-11T15:03:51
+   Generado: 2026-12-11T17:03:47
    Curva de dolar futuro (contratos DLR) de Matba Rofex.
    precio = precio de ajuste (settlement) de la rueda
    varPct = variacion % contra el ajuste anterior
@@ -21,5 +21,5 @@ window.ROFEX_CACHE = {
     { periodo: "2027-09", etiqueta: "sep-27", precio: 2030.0, varPct: 0.35, tna: 30.66 }
   ],
   fuente: "Dólar futuro · Matba Rofex",
-  updated: "2026-12-11T15:03:51"
+  updated: "2026-12-11T17:03:47"
 };
