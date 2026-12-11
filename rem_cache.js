@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    rem_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-09T11:01:49
+   Generado: 2026-12-11T11:01:43
    Fuente: BCRA (planilla oficial)
    m12   = var. % i.a. esperada para los proximos 12 meses
    anual = var. % i.a. esperada a diciembre del año en curso
@@ -8,7 +8,8 @@
    tcnIa  = devaluacion % i.a. esperada a dic contra dic anterior
 ----------------------------------------------------------------- */
 window.REM_CACHE = {
-  chequeado: "2026-12-10T11:22:53",
+  chequeado: "2026-12-11T11:01:43",
+  aviso: null,
   m12: 23.5,
   anual: 31.08,
   mensual: 1.8,
@@ -17,5 +18,5 @@ window.REM_CACHE = {
   relev: "2026-11",
   anio: 2026,
   fuente: "BCRA (planilla oficial)",
-  updated: "2026-12-09T11:01:49"
+  updated: "2026-12-11T11:01:43"
 };
