@@ -102,6 +102,41 @@ def _titular(texto):
     return " ".join(partes[:3]).strip()[:420]
 
 
+def _mes_del_texto(texto):
+    """'aaaa-mm' a partir de la frase del titular.
+
+    Hasta diciembre de 2026 el mes salia del nombre del PDF
+    (INDEX_CBA_REPORTE_2026-03.pdf), que no deja lugar a dudas. Zonaprop saco
+    esos enlaces de la pagina y el script quedo fallando con "no tenia el
+    enlace al PDF", justo cuando volvieron a publicar Cordoba. El dato sigue
+    estando escrito arriba:
+
+      "El precio medio ... sube 0.6% en noviembre y se ubica en USD 1.569
+       por m2 ... En 2026 acumula un incremento de 8.4%"
+
+    El nombre del mes sale de esa frase. El año, del "en 2026" que viene
+    despues; si no estuviera, se deduce: un mes posterior al actual tiene que
+    ser del año pasado."""
+    mv = RE_VAR.search(texto)
+    if not mv:
+        return None
+    mes = MESES.index(mv.group(3).lower()) + 1
+
+    anio = None
+    cerca = texto[max(0, mv.start() - 200):mv.end() + 320]
+    m = re.search(r"\b(20\d{2})\b", cerca)
+    if m:
+        anio = int(m.group(1))
+
+    hoy = datetime.now()
+    if anio is None:
+        anio = hoy.year - (1 if mes > hoy.month else 0)
+    # Un mes en el futuro no existe: casi seguro es del año anterior.
+    if (anio, mes) > (hoy.year, hoy.month):
+        anio -= 1
+    return "%04d-%02d" % (anio, mes)
+
+
 def _get(url):
     """GET con reintentos. Igual criterio que el resto de los actualizadores:
     el handshake SSL falla distinto que una lectura lenta y se trata distinto."""
@@ -144,15 +179,23 @@ def leer_plaza(url, sigla):
     """{mes, usdM2, varMes, pdf, titular} de la pagina del index."""
     html = _get(url)
 
-    pdfs = re.findall(r"INDEX_%s_REPORTE_(\d{4})-(\d{2})\.pdf" % sigla, html)
-    if not pdfs:
-        raise ValueError("la pagina no tenia el enlace al PDF del informe")
-    anio, mes = max(pdfs)
-    ym = "%s-%s" % (anio, mes)
-
     texto = RE_TAGS.sub(" ", html)
     texto = re.sub(r"&nbsp;|&#\d+;", " ", texto)
     texto = re.sub(r"\s+", " ", texto)
+
+    # El PDF, si todavia esta, manda: es la fecha sin ambiguedad. Si no esta
+    # (Zonaprop los saco en diciembre de 2026) el mes sale del texto.
+    pdfs = re.findall(r"INDEX_%s_REPORTE_(\d{4})-(\d{2})\.pdf" % sigla, html)
+    if pdfs:
+        anio, mes = max(pdfs)
+        ym = "%s-%s" % (anio, mes)
+        pdf = "INDEX_%s_REPORTE_%s.pdf" % (sigla, ym)
+    else:
+        ym = _mes_del_texto(texto)
+        if not ym:
+            raise ValueError("no se pudo determinar el mes del informe "
+                             "(no hay PDF ni frase con el mes)")
+        pdf = None
 
     m = RE_USD.search(texto)
     if not m:
@@ -171,7 +214,24 @@ def leer_plaza(url, sigla):
     titular = " ".join(_titular(texto).split())[:420]
 
     return {"mes": ym, "usdM2": usd, "varMes": var,
-            "pdf": "INDEX_%s_REPORTE_%s.pdf" % (sigla, ym), "titular": titular}
+            "pdf": pdf, "titular": titular}
+
+
+def _bloque_previo(clave):
+    """El bloque de una plaza tal cual quedo escrito en la corrida anterior.
+
+    Hace falta porque si una plaza deja de leerse y simplemente no se escribe,
+    DESAPARECE del tablero. Paso de verdad: Zonaprop saco los PDF, Cordoba
+    dejo de leerse y se perdio el ancla de marzo que habiamos puesto a
+    proposito para no quedarnos sin referencia."""
+    if not os.path.exists(CACHE_PATH):
+        return None
+    try:
+        txt = open(CACHE_PATH, encoding="utf-8").read()
+    except Exception:
+        return None
+    m = re.search(r'\n(    "%s":\s*\{.*?\n    \})' % clave, txt, re.S)
+    return m.group(1) if m else None
 
 
 def _serie_previa(clave):
@@ -199,13 +259,17 @@ def _dias_desde(ym):
 def main():
     print("Actualizando el ZPIndex de Zonaprop (precio de venta USD/m2)...")
 
-    plazas, avisos = {}, []
+    plazas, avisos, conservados = {}, [], {}
     for clave, nombre, url, sigla in PLAZAS:
         try:
             d = leer_plaza(url, sigla)
         except Exception as e:
             print("   [AVISO] %s: %s" % (nombre, e))
             avisos.append("%s: %s" % (nombre, e))
+            viejo = _bloque_previo(clave)
+            if viejo:
+                conservados[clave] = viejo
+                print("   %-16s se conserva lo que ya estaba en el cache" % nombre)
             continue
 
         serie = {f: v for f, v in _serie_previa(clave)}
@@ -224,7 +288,7 @@ def main():
             avisos.append("Zonaprop no publica el index de %s desde %s"
                           % (nombre, d["mes"]))
 
-    if not plazas:
+    if not plazas and not conservados:
         raise SystemExit("[AVISO] no se pudo leer ninguna plaza del ZPIndex. "
                          "Se conserva zpindex_cache.js como estaba.")
 
@@ -236,7 +300,7 @@ def main():
             + '      mes: "%s",\n' % d["mes"]
             + '      usdM2: %g,\n' % d["usdM2"]
             + '      varMes: %s,\n' % ("null" if d["varMes"] is None else "%g" % d["varMes"])
-            + '      pdf: %s,\n' % _js(d["pdf"])
+            + '      pdf: %s,\n' % (_js(d["pdf"]) if d.get("pdf") else "null")
             + '      url: %s,\n' % _js(d["url"])
             + '      titular: %s,\n' % _js(d["titular"])
             + '      serie: [%s]\n' % serie
@@ -255,7 +319,8 @@ def main():
         '  updated: "' + datetime.now().isoformat(timespec="seconds") + '",\n'
         '  source: "Zonaprop · ZPIndex",\n'
         "  plazas: {\n"
-        + ",\n".join(bloque(k, plazas[k]) for k in plazas if k in plazas)
+        + ",\n".join([bloque(k, plazas[k]) for k in plazas]
+                      + [conservados[k] for k in conservados])
         + "\n  }\n};\n"
     )
 

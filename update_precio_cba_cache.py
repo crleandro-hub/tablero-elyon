@@ -238,8 +238,19 @@ def leer_mudafy():
         raise ValueError("el USD/m2 de Mudafy (%s) no es plausible"
                          % d["deptosUsdM2"])
 
-    m = re.search(r"precio típico es USD\s*([\d.]+)", texto, re.I)
-    d["tipico"] = _usd(m.group(1)) if m else None
+    # El "precio tipico" cambio de redaccion en diciembre de 2026 y dejo de
+    # matchear. Se prueban las formas conocidas y, si ninguna da, queda null:
+    # es un dato de color, no se aborta la lectura por el.
+    d["tipico"] = None
+    for patron in (r"precio típico es USD\s*([\d.]+)",
+                   r"precio típico[^.]{0,40}?USD\s*([\d.]+)",
+                   r"típico[^.]{0,30}?USD\s*([\d.]+)"):
+        m = re.search(patron, texto, re.I)
+        if m:
+            v = _usd(m.group(1))
+            if v >= 1000:          # es un precio total, no un $/m2
+                d["tipico"] = v
+                break
 
     if d["mes"] is None:
         d["mes"] = datetime.now().strftime("%Y-%m")
@@ -260,17 +271,36 @@ def _bloque_previo(bloque):
     return b.group(1) if b else None
 
 
+def _lista_de(texto, clave):
+    """El contenido de `clave: [ ... ]`, contando corchetes.
+
+    No se puede con una expresion regular simple: las filas son arrays dentro
+    del array, y un `(.*?)\]` no codicioso corta en el PRIMER corchete que
+    cierra, que es el de la primera fila. Eso devolvia siempre vacio y la
+    serie de departamentos se reiniciaba en cada corrida en vez de acumular."""
+    i = texto.find(clave + ": [")
+    if i < 0:
+        return ""
+    i = texto.index("[", i)
+    prof = 0
+    for j in range(i, len(texto)):
+        if texto[j] == "[":
+            prof += 1
+        elif texto[j] == "]":
+            prof -= 1
+            if prof == 0:
+                return texto[i:j + 1]
+    return ""
+
+
 def _serie_previa(bloque, clave="serieDeptos"):
     """La serie de departamentos que ya quedo en el cache. Ni Roomix ni Mudafy
     publican el historico de ESE corte, asi que lo acumulamos nosotros."""
     b = _bloque_previo(bloque)
     if not b:
         return {}
-    s = re.search(r'%s:\s*\[(.*?)\]' % clave, b, re.S)
-    if not s:
-        return {}
     return {f: float(v) for f, v in
-            re.findall(r'\["(\d{4}-\d{2})",([\d.]+)\]', s.group(1))}
+            re.findall(r'\["(\d{4}-\d{2})",([\d.]+)\]', _lista_de(b, clave))}
 
 
 def _js(s):

@@ -2521,9 +2521,13 @@ function _pulsoEuro(cardId, clave) {
   // esto se llama mas de una vez. El pie que escribe setFuente nunca empieza
   // con la flecha, asi que el corte es inequivoco.
   const base = sub.textContent.replace(/^[▲▼][^·]*·\s*/, '');
-  sub.textContent = (d && d.varDia != null)
-    ? (d.varDia >= 0 ? '▲ +' : '▼ ') + fmtN(d.varDia, 2) + '% en el día · ' + base
-    : base;
+  // Con el euro quieto, una flecha verde de suba y un "+0,00%" dicen cosas
+  // distintas. Sin movimiento no va flecha.
+  const f = !d || d.varDia == null ? null
+          : d.varDia > 0 ? '▲ +' : d.varDia < 0 ? '▼ ' : 'sin cambio · ';
+  sub.textContent = f === null ? base
+    : f === 'sin cambio · ' ? f + base
+    : f + fmtN(d.varDia, 2) + '% en el día · ' + base;
 }
 
 function _pintarCruceEuro(spanId, eurVenta, usdCasa) {
