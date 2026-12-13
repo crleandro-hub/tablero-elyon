@@ -10,7 +10,7 @@ Documento único: qué mide cada indicador, de dónde sale, cómo se publica y q
 
 ## Cómo se actualiza
 
-Una tarea del Programador de tareas de Windows llamada **"Tablero Elyon - Actualizar y publicar"** corre de lunes a viernes a las 11, 13, 15 y 17 y ejecuta `actualizar_auto.bat`. Si la PC estaba apagada, la tarea corre apenas la prendas. El link público se refresca uno o dos minutos después del push.
+Una tarea del Programador de tareas de Windows llamada **"Tablero Elyon - Actualizar y publicar"** corre de lunes a viernes a las 11, 13, 15 y 17, y sábados y domingos una vez a las 11, y ejecuta `actualizar_auto.bat`. Si la PC estaba apagada, la tarea corre apenas la prendas. El link público se refresca uno o dos minutos después del push.
 
 El ciclo tiene 20 pasos: diecisiete fuentes de datos, el armado del HTML, la verificación y la publicación.
 

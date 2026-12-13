@@ -32,18 +32,31 @@ try {
         $modo = "con ventana (falta _silencioso.vbs)"
     }
 
-    # Una corrida cada 2 horas, de 11 a 17. Un trigger no admite varias horas,
-    # asi que se arma uno por horario y se registran todos juntos: es una sola
-    # tarea con cuatro disparadores, no cuatro tareas separadas.
+    # DIA DE SEMANA: una corrida cada 2 horas, de 11 a 17, que es cuando hay
+    # mercado. Un trigger no admite varias horas, asi que se arma uno por
+    # horario y se registran todos juntos: es una sola tarea con varios
+    # disparadores, no varias tareas separadas.
     #
     # Para cambiar la frecuencia alcanza con tocar este rango y el paso.
     # 11..18 con paso 1 era la version anterior (una corrida por hora).
     $horarios = 11, 13, 15, 17 | ForEach-Object { "{0:00}:00" -f $_ }
-    $trigger = foreach ($h in $horarios) {
-        New-ScheduledTaskTrigger -Weekly `
-            -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday `
-            -At $h
-    }
+
+    # FIN DE SEMANA: una sola corrida, a las 11. Con los mercados cerrados no
+    # hay dolar, MERVAL, caucion, acciones ni riesgo pais nuevos, y ningun
+    # indice mensual sale un sabado. Si se mueven el dolar cripto (opera todos
+    # los dias), la UVA (el BCRA la publica para todo el calendario) y el
+    # monitor diario de Mudafy. Con una corrida alcanza, y ademas la fecha del
+    # tablero deja de quedar clavada en el viernes hasta el lunes.
+    $finde = "11:00"
+
+    $trigger = @(
+        foreach ($h in $horarios) {
+            New-ScheduledTaskTrigger -Weekly `
+                -DaysOfWeek Monday,Tuesday,Wednesday,Thursday,Friday `
+                -At $h
+        }
+        New-ScheduledTaskTrigger -Weekly -DaysOfWeek Saturday,Sunday -At $finde
+    )
 
     $settings = New-ScheduledTaskSettingsSet `
         -StartWhenAvailable `
@@ -54,15 +67,16 @@ try {
 
     Register-ScheduledTask -TaskName $nombre `
         -Action $accion -Trigger $trigger -Settings $settings `
-        -Description "Actualiza las fuentes del Tablero Elyon (BCRA, UVA, CAC, MERVAL, caucion, dolar futuro, acciones, REM, riesgo pais e indices de la construccion, incluido el Indice Construya), regenera docs\index.html y lo publica en GitHub Pages. Corre lunes a viernes, cada 2 horas de 11 a 17." `
+        -Description "Actualiza las fuentes del Tablero Elyon (BCRA, UVA, CAC, MERVAL, caucion, dolar futuro, acciones, REM, riesgo pais e indices de la construccion, incluido el Indice Construya), regenera docs\index.html y lo publica en GitHub Pages. Corre lunes a viernes cada 2 horas de 11 a 17, y sabados y domingos una vez a las 11." `
         -Force | Out-Null
 
     Write-Host "[OK] Tarea creada: '$nombre'" -ForegroundColor Green
     Write-Host ""
     Write-Host ("  Cuando  : lunes a viernes, cada 2 horas de {0} a {1}" -f $horarios[0], $horarios[-1]) -ForegroundColor Gray
+    Write-Host ("            sabados y domingos, una corrida a las {0}" -f $finde) -ForegroundColor Gray
     Write-Host ("  Como    : {0}" -f $modo) -ForegroundColor Gray
     Write-Host "  Si la PC estaba apagada, corre apenas la prendas." -ForegroundColor Gray
-    Write-Host ("  Corridas por dia: {0}" -f $horarios.Count) -ForegroundColor Gray
+    Write-Host ("  Corridas por dia: {0} de lunes a viernes, 1 el fin de semana" -f $horarios.Count) -ForegroundColor Gray
     Write-Host "  Si se solapan dos corridas, la segunda se descarta." -ForegroundColor Gray
     Write-Host "  Solo publica en GitHub si algun dato cambio." -ForegroundColor Gray
     Write-Host "  Registro: log_actualizacion.txt (en esta carpeta)" -ForegroundColor Gray
