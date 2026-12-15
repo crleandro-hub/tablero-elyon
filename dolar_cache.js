@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    dolar_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-15T09:47:36
+   Generado: 2026-12-15T09:50:32
    Respaldo del tipo de cambio. El tablero pide los valores EN VIVO a
    dolarapi.com en cada carga; esto se usa solo si esa consulta falla,
    para no dejar las tarjetas en N/D.
@@ -16,5 +16,5 @@ window.DOLAR_CACHE = {
   mep: { compra: 1658.9, venta: 1672.0, fecha: "2026-12-15" },
   oficial: { compra: 1605.0, venta: 1655.0, fecha: "2026-12-14" },
   fuente: "dolarapi.com · bluelytics",
-  updated: "2026-12-15T09:47:36"
+  updated: "2026-12-15T09:50:32"
 };

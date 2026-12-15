@@ -1,6 +1,6 @@
 /* ═══════════════════════════
    ceduc_cache.js  -  Grupo Elyon
-   Generado por update_ceduc_cache.py el 15/12/2026 09:47
+   Generado por update_ceduc_cache.py el 15/12/2026 09:50
    Fuente: CEDUC - Economic Trends S.A.
    Indice de Ventas de Inmuebles en Cordoba, base oct-2011 = 100.
    Mide VOLUMEN de ventas en unidades homogeneas de m2, no precios.
@@ -10,7 +10,7 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.CEDUC_CACHE = {
-  updated: "2026-12-15T09:47:56",
+  updated: "2026-12-15T09:50:45",
   source: "CEDUC - Economic Trends S.A.",
   hasta: "2026-09",
   informe: "CEDUC - Indice de ventas de inmuebles 2026 09 version CEDUC.xlsx",

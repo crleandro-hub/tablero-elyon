@@ -1,6 +1,6 @@
 /* ═══════════════════════════
    precio_cba_cache.js  -  Grupo Elyon
-   Generado por update_precio_cba_cache.py el 15/12/2026 09:48
+   Generado por update_precio_cba_cache.py el 15/12/2026 09:50
    Precio de OFERTA de departamentos en venta en Cordoba capital,
    en dolares por m2. Es precio PEDIDO, no escriturado.
    Roomix: serie mensual propia (CSV) + valor de departamentos.
@@ -8,9 +8,9 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.PRECIO_CBA_CACHE = {
-  chequeado: "2026-12-15T09:48:13",
+  chequeado: "2026-12-15T09:50:58",
   aviso: null,
-  updated: "2026-12-15T09:48:13",
+  updated: "2026-12-15T09:50:58",
   source: "Roomix + Mudafy · precio de oferta",
   roomix: {
     nombre: "Roomix",
