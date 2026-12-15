@@ -7,8 +7,8 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.ICC_CBA_CACHE = {
-  chequeado: "2026-12-14T11:04:17",
-  aviso: null,
+  chequeado: "2026-12-15T09:47:46",
+  aviso: "[ERROR] El CSV no trajo una serie usable (0 filas). Quedo _icc_cba_diagnostico.csv con lo que llego. Se conserva el icc_cba_cache.js anterior.",
   updated: "2026-12-14T11:04:17",
   source: "Direccion General de Estadistica y Censos de Cordoba",
   hasta: "2026-10",
