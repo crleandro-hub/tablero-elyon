@@ -2,7 +2,25 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<!-- ─── APP INSTALABLE ───────────────────────────────────────────────
+     Con esto Chrome y Edge ofrecen "Instalar" y el tablero queda como una
+     app: icono propio, ventana sin barra del navegador y arranque sin
+     internet. Los archivos (manifest, sw.js, iconos/) viven en docs/, que
+     es lo que publica GitHub Pages: la app es la MISMA pagina que actualiza
+     el .bat, no una copia, asi que se actualiza sola.
+
+     En la version portable (file://) estos enlaces no resuelven y el
+     service worker no se registra. Es correcto: el portable es un archivo
+     suelto para mandar por mail, no una app. -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<link rel="icon" type="image/png" sizes="32x32" href="iconos/icono-32.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Tablero Elyon">
 <title>Tablero de Gestión – Grupo Elyon</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -10,6 +28,21 @@
 /* ─── RESET ─────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
+/* ─── SIN CONEXIÓN ───────────────────────────────────────────
+   Instalado como app, el tablero abre igual sin internet con lo último
+   que se descargó. Eso es útil sólo si se dice: un tablero que muestra el
+   dólar de anteayer como si fuera el de hoy es peor que uno que no abre. */
+#sin-conexion {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 300; display: none;
+  background: var(--gris-osc); border: 1px solid var(--ambar);
+  border-left: 3px solid var(--ambar); border-radius: 8px;
+  padding: 8px 14px; font-size: 11px; color: var(--ambar);
+  box-shadow: 0 6px 20px -6px rgba(0,0,0,.8); max-width: 92vw;
+}
+#sin-conexion b { color: #fff; }
+
 body {
   font-family: 'Segoe UI', Arial, sans-serif;
   background: #111;
@@ -1382,8 +1415,9 @@ body {
       </div>
       <div style="font-size:10px;color:var(--gris-txt);margin:3px 0 10px;line-height:1.5;">
         Precio de <strong style="color:#bbb;">oferta</strong> en dólares por m², no de
-        escritura: es a cuánto se pide, no a cuánto se cierra. Roomix y Mudafy se
-        actualizan todos los meses; Zonaprop quedó congelado y va como ancla histórica.
+        escritura: es a cuánto se pide, no a cuánto se cierra. Las tres se publican
+        mes a mes y miden lo mismo sobre catálogos distintos, así que se controlan
+        entre ellas; si alguna se atrasa, su tarjeta lo avisa.
       </div>
       <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));"
            id="zp-kpis"></div>
@@ -9354,6 +9388,44 @@ function pintarCyTabla() {
     + '</tbody></table></div>';
 }
 
+</script>
+
+<div id="sin-conexion" role="status" aria-live="polite">
+  <b>Sin conexión.</b> Estás viendo la última versión que se descargó.
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   APP INSTALABLE
+
+   El service worker guarda la última versión del tablero para que la app
+   abra sin internet, pero sirve SIEMPRE la de la red cuando hay: primero
+   la red, el cache como respaldo. Ver sw.js.
+
+   Se registra sólo en contexto seguro. isSecureContext es la condición
+   exacta: vale https y también http://localhost (para probar en la propia
+   máquina), y no vale file://, que es como se abre
+   tablero_elyon_portable.html — ahí los service workers no existen y
+   registrarlo tiraría un error en consola sin ningún motivo.
+   ═══════════════════════════════════════════ */
+(function () {
+  var cartel = document.getElementById('sin-conexion');
+  function estado() {
+    if (cartel) cartel.style.display = navigator.onLine ? 'none' : 'block';
+  }
+  window.addEventListener('online', estado);
+  window.addEventListener('offline', estado);
+  estado();
+
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {
+        /* Sin service worker el tablero anda igual: pierde el arranque sin
+           internet, nada mas. No vale la pena molestar con un cartel. */
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>

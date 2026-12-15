@@ -1,0 +1,21 @@
+{
+  "name": "Tablero de Gestión · Grupo Elyon",
+  "short_name": "Tablero Elyon",
+  "description": "Indicadores macroeconómicos y de la construcción para Córdoba: costo de obra, precio de venta, empleo, tipo de cambio y tasas.",
+  "lang": "es-AR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/tablero-elyon/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "browser"],
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "iconos/icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

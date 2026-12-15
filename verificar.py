@@ -500,6 +500,30 @@ def revisar_escala_uocra():
             % (ultimo, atraso))
 
 
+def revisar_app():
+    """Los archivos que hacen instalable al tablero viven en docs/ y no los
+    regenera nadie: si falta uno, la app deja de ofrecerse para instalar o
+    deja de abrir sin internet, y no hay ningun error que lo delate."""
+    print("\n> app instalable (docs/)")
+    faltan = [a for a in ("manifest.webmanifest", "sw.js",
+                          "iconos/icono-192.png", "iconos/icono-512.png",
+                          "iconos/icono-maskable-512.png")
+              if not os.path.exists(os.path.join(BASE_DIR, "docs", a))]
+    if faltan:
+        avi("faltan en docs/: %s. El tablero sigue andando como pagina, "
+            "pero no se puede instalar como app" % ", ".join(faltan))
+        return
+
+    gen = os.path.join(BASE_DIR, "docs", "index.html")
+    if os.path.exists(gen):
+        html = open(gen, encoding="utf-8", errors="replace").read()
+        if "manifest.webmanifest" not in html:
+            avi("docs/index.html no enlaza el manifiesto: no se va a ofrecer "
+                "para instalar")
+            return
+    ok("manifiesto, service worker e iconos en su lugar")
+
+
 def main():
     print("=" * 62)
     print(" VERIFICACION DEL TABLERO — %s" % datetime.now().strftime("%d/%m/%Y %H:%M"))
@@ -509,6 +533,7 @@ def main():
         revisar_cache(archivo)
     revisar_escala_uocra()
     revisar_html()
+    revisar_app()
 
     print("\n" + "=" * 62)
     if not errores and not avisos:
