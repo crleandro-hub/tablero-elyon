@@ -4,7 +4,7 @@
 '  Corre actualizar_auto.bat SIN ventana.
 '
 '  Por que existe: el Programador de tareas ejecutaba el .bat directamente y
-'  cmd.exe abria su ventana negra en primer plano cada dos horas, en medio
+'  cmd.exe abria su ventana negra en primer plano en cada corrida, en medio
 '  del trabajo. Windows no tiene forma de pedirle a una tarea que abra el
 '  .bat minimizado; lo que si se puede es lanzarlo desde aca con estilo de
 '  ventana 0, que es "sin ventana".

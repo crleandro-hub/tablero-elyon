@@ -32,14 +32,19 @@ try {
         $modo = "con ventana (falta _silencioso.vbs)"
     }
 
-    # DIA DE SEMANA: una corrida cada 2 horas, de 11 a 17, que es cuando hay
-    # mercado. Un trigger no admite varias horas, asi que se arma uno por
-    # horario y se registran todos juntos: es una sola tarea con varios
+    # DIA DE SEMANA: una corrida por hora, de 10 a 18, que es la franja con
+    # mercado abierto. Un trigger no admite varias horas, asi que se arma uno
+    # por horario y se registran todos juntos: es una sola tarea con varios
     # disparadores, no varias tareas separadas.
     #
-    # Para cambiar la frecuencia alcanza con tocar este rango y el paso.
-    # 11..18 con paso 1 era la version anterior (una corrida por hora).
-    $horarios = 11, 13, 15, 17 | ForEach-Object { "{0:00}:00" -f $_ }
+    # Eran cuatro corridas (11, 13, 15 y 17) mientras el .bat abria su ventana
+    # negra en primer plano: cada corrida era una interrupcion y espaciarlas
+    # tenia sentido. Con _silencioso.vbs eso dejo de pasar. Una corrida tarda
+    # unos 4 minutos, muy por debajo del limite de 30, y el .bat solo publica
+    # si algun dato cambio, asi que una por hora no genera ruido.
+    #
+    # Para cambiar la frecuencia alcanza con tocar este rango.
+    $horarios = 10..18 | ForEach-Object { "{0:00}:00" -f $_ }
 
     # FIN DE SEMANA: una sola corrida, a las 11. Con los mercados cerrados no
     # hay dolar, MERVAL, caucion, acciones ni riesgo pais nuevos, y ningun
@@ -67,12 +72,12 @@ try {
 
     Register-ScheduledTask -TaskName $nombre `
         -Action $accion -Trigger $trigger -Settings $settings `
-        -Description "Actualiza las fuentes del Tablero Elyon (BCRA, UVA, CAC, MERVAL, caucion, dolar futuro, acciones, REM, riesgo pais e indices de la construccion, incluido el Indice Construya), regenera docs\index.html y lo publica en GitHub Pages. Corre lunes a viernes cada 2 horas de 11 a 17, y sabados y domingos una vez a las 11." `
+        -Description "Actualiza las fuentes del Tablero Elyon (BCRA, UVA, CAC, MERVAL, caucion, dolar futuro, acciones, REM, riesgo pais e indices de la construccion, incluido el Indice Construya), regenera docs\index.html y lo publica en GitHub Pages. Corre lunes a viernes cada hora de 10 a 18, y sabados y domingos una vez a las 11." `
         -Force | Out-Null
 
     Write-Host "[OK] Tarea creada: '$nombre'" -ForegroundColor Green
     Write-Host ""
-    Write-Host ("  Cuando  : lunes a viernes, cada 2 horas de {0} a {1}" -f $horarios[0], $horarios[-1]) -ForegroundColor Gray
+    Write-Host ("  Cuando  : lunes a viernes, cada hora de {0} a {1}" -f $horarios[0], $horarios[-1]) -ForegroundColor Gray
     Write-Host ("            sabados y domingos, una corrida a las {0}" -f $finde) -ForegroundColor Gray
     Write-Host ("  Como    : {0}" -f $modo) -ForegroundColor Gray
     Write-Host "  Si la PC estaba apagada, corre apenas la prendas." -ForegroundColor Gray

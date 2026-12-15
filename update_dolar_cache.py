@@ -136,7 +136,7 @@ def rollear_euro(datos):
     bluelytics publica el ultimo valor del euro pero no su historico
     (evolution.json trae solo dolar oficial y blue), asi que la unica forma de
     tener una variacion diaria es arrastrarla entre corridas. Como esto corre
-    cada dos horas, el arrastre se hace SOLO cuando cambia la fecha del dato:
+    varias veces por dia, el arrastre se hace SOLO cuando cambia la fecha:
     si no, a la segunda corrida del dia la variacion daria cero."""
     prev = _cache_previo()
     for clave in ("euroOficial", "euroBlue"):
