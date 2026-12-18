@@ -1,6 +1,6 @@
 /* ═══════════════════════════
    apymeco_cache.js  -  Grupo Elyon
-   Generado por update_apymeco_cache.py el 17/12/2026 10:04
+   Generado por update_apymeco_cache.py el 18/12/2026 10:04
    Fuente: APYMECO - Indice general de la construccion (La Plata / Buenos Aires)
    Columnas: fecha, precio del m2 en pesos, indice general,
              variacion mensual tal como la publica APYMECO.
@@ -10,11 +10,11 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.APYMECO_CACHE = {
-  chequeado: "2026-12-17T10:04:45",
+  chequeado: "2026-12-18T10:04:22",
   aviso: null,
-  updated: "2026-12-17T10:04:45",
+  updated: "2026-12-18T10:04:22",
   source: "APYMECO - Indice general de la construccion",
-  hasta: "2026-10",
+  hasta: "2026-11",
   ratio: 151.374,
   serie: [
     ["2025-06-01",1794053.25,11851.79,1],
@@ -33,6 +33,7 @@ window.APYMECO_CACHE = {
     ["2026-07-01",2286170.63,15102.8,1.38],
     ["2026-08-01",2383862.97,15748.17,4.27],
     ["2026-09-01",2438217.5,16107.24,2.38],
-    ["2026-10-01",2534060.94,16740.4,3.93]
+    ["2026-10-01",2534060.94,16740.4,3.93],
+    ["2026-11-01",2594491.73,17139.61,2.38]
   ]
 };
