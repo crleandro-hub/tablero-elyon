@@ -1,0 +1,44 @@
+CEDUC - Indices de Ventas de Inmuebles en Cordoba
+Camara Empresarial de Desarrollistas Urbanos de Cordoba (CEDUC)
+Elaborado por Economic Trends S.A. - Datos al 31 de octubre de 2026
+Informe de difusion del 30 de noviembre de 2026, base octubre 2011 = 100
+
+TRANSCRIPCION DEL PDF. La camara mando solo el informe de difusion escaneado,
+sin el Excel. Se transcribio la ventana reciente de las dos tablas; el resto de
+la serie lo conserva el cache (update_ceduc_cache.py fusiona).
+
+Como se controlo, porque este scan dibuja el 3 parecido al 1:
+  - Serie ORIGINAL: los meses de enero a septiembre de 2026 se contrastaron
+    uno por uno contra el cache, que salio del Excel de septiembre. La serie
+    original no se revisa nunca, asi que cualquier diferencia era un digito
+    mal leido. Aparecieron seis y se corrigieron. Octubre, que no tiene contra
+    que contrastarse, coincide con el cuadro de sintesis de la pagina 1 en los
+    doce valores.
+  - Serie DESESTACIONALIZADA: se recalculo el "% ultimos 3 meses vs 3 meses
+    previos" con las filas transcriptas y se comparo contra los doce
+    porcentajes que publica el propio informe. Cierran los doce. De paso eso
+    valida octubre, que entra en el numerador.
+
+Columnas: No financiado (deptos y casas, cocheras, lotes, indice)
+          Financiado    (deptos y casas, cocheras, lotes, indice)
+          Total         (deptos y casas, cocheras, lotes, indice)
+
+Series originales
+Jan-26   22.66   2.63   18.74   19.78    8.67   7.33   441.83   41.79    11.78   4.89   183.27   35.38
+Feb-26   15.45   2.63    3.90   10.95    2.61   3.66   142.67   13.37     5.46   3.13    57.87   12.66
+Mar-26   36.94   3.29   21.34   29.45   10.57   6.11    73.64   15.25    16.43   4.64    41.68   19.38
+Apr-26   43.44   3.04   30.99   36.29   17.30  10.14   101.96   23.55    23.11   6.45    58.59   27.26
+May-26   34.65   2.63   24.20   28.82   15.85   7.33   110.46   22.82    20.03   4.89    57.75   24.56
+Jun-26   25.01   2.79   27.00   23.67    9.41   7.76    77.97   14.60    12.87   5.17    46.82   17.24
+Jul-26   18.90   1.76   10.06   14.83    4.44   0.81    38.86    6.96     7.66   1.30    21.26    9.25
+Aug-26   28.94  13.39   29.33   27.71    5.21   5.73   103.25   12.74    10.49   9.72    58.08   17.09
+Sep-26   24.52   2.08   20.71   21.46    5.40   2.31   113.36   13.56     9.65   2.19    56.74   15.86
+Oct-26   25.23   2.96   26.94   23.80    2.53   2.75   124.26   11.86     7.58   2.86    64.79   15.33
+
+Series desestacionalizadas
+May-26   34.89   2.32   21.61   27.88   14.83  10.55   125.99   22.57    19.01   5.66    59.78   24.08
+Jun-26   25.85   2.56   26.27   23.90   10.15  13.60    93.01   16.08    13.42   7.04    50.68   18.30
+Jul-26   18.26   1.76    8.09   13.64    3.50   1.14    31.27    5.40     6.57   1.51    16.57    7.74
+Aug-26   25.75  10.57   21.45   23.07    5.07  10.14    87.07   10.98     9.38  10.40    45.45   14.40
+Sep-26   23.36   1.91   18.22   19.86    5.31   3.07   108.66   12.54     9.06   2.38    51.29   14.62
+Oct-26   25.23   2.96   26.94   23.77    2.53   2.75   124.26   11.12     7.25   2.87    62.53   14.71
