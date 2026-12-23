@@ -1,6 +1,6 @@
 /* ═══════════════════════════
    construya_cache.js  -  Grupo Elyon
-   Generado por update_construya_cache.py el 22/12/2026 10:05
+   Generado por update_construya_cache.py el 23/12/2026 10:04
    Fuente: Grupo Construya (indice_construya)
    Columnas: fecha, indice con estacionalidad, indice desestacionalizado,
              var. interanual, var. acumulada del año y var. mensual
@@ -8,9 +8,9 @@
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.CONSTRUYA_CACHE = {
-  chequeado: "2026-12-22T10:05:29",
+  chequeado: "2026-12-23T10:04:18",
   aviso: null,
-  updated: "2026-12-22T10:05:29",
+  updated: "2026-12-23T10:04:18",
   source: "Grupo Construya (indice_construya)",
   hasta: "2026-11",
   informe: "",

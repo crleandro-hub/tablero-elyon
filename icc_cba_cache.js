@@ -1,15 +1,15 @@
 /* ═══════════════════════════
    icc_cba_cache.js  -  Grupo Elyon
-   Generado por update_icc_cba_cache.py el 22/12/2026 10:05
+   Generado por update_icc_cba_cache.py el 23/12/2026 10:04
    Fuente: Direccion General de Estadistica y Censos de Cordoba (datos abiertos, CKAN)
    Vivienda social tipo de 50,25 m2 - base 2012 = 100
    Columnas: fecha, nivel general, materiales, mano de obra, varios, valor m2
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.ICC_CBA_CACHE = {
-  chequeado: "2026-12-22T10:05:22",
+  chequeado: "2026-12-23T10:04:12",
   aviso: null,
-  updated: "2026-12-22T10:05:22",
+  updated: "2026-12-23T10:04:12",
   source: "Direccion General de Estadistica y Censos de Cordoba",
   hasta: "2026-11",
   serie: [
