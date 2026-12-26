@@ -1,14 +1,14 @@
 /* ═══════════════════════════
    zpindex_cache.js  -  Grupo Elyon
-   Generado por update_zpindex_cache.py el 23/12/2026 10:04
+   Generado por update_zpindex_cache.py el 26/12/2026 11:04
    Fuente: ZPIndex de Zonaprop · precio de OFERTA de departamentos
    en venta, en dolares por m2. Es precio PEDIDO, no escriturado.
    NO editar a mano: se pisa en cada corrida.
 ═══════════════════════════ */
 window.ZPINDEX_CACHE = {
-  chequeado: "2026-12-23T10:04:27",
+  chequeado: "2026-12-26T11:04:30",
   aviso: null,
-  updated: "2026-12-23T10:04:27",
+  updated: "2026-12-26T11:04:30",
   source: "Zonaprop · ZPIndex",
   plazas: {
     "cordoba": {
