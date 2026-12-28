@@ -1,0 +1,32 @@
+{
+  "_comentario": [
+    "Meses del Indicador CAC que CAMARCO ya publico en su web pero que el Excel",
+    "de la serie historica todavia no trae. update_cac_cache.py los suma encima",
+    "de lo que lee del Excel.",
+    "",
+    "Por que hace falta: CAMARCO publica el indicador del mes alrededor del 17 o",
+    "18 del mes siguiente, pero el Excel de la serie historica -de donde sale",
+    "todo lo demas- aparece bastante despues. Al 28/12/2026 la planilla de",
+    "cifrasonline seguia en julio y el Excel local en octubre, con noviembre",
+    "publicado hacia diez dias.",
+    "",
+    "EL EXCEL MANDA. Cuando el Excel por fin traiga el mes, el script usa ese",
+    "valor y avisa si no coincide con lo de aca. Cuando avise que coincide, el",
+    "mes se puede borrar de este archivo.",
+    "",
+    "Base del indice: diciembre 2014 = 100. Valores provisorios segun CAMARCO."
+  ],
+  "fuente": "CAMARCO - Indicador del costo de la construccion, publicado en camarco.org.ar",
+  "meses": {
+    "2026-11": {
+      "general": 24263.2,
+      "materiales": 26364.4,
+      "manoDeObra": 21183.4,
+      "varMensual": { "general": 1.59, "materiales": 1.60, "manoDeObra": 1.56 },
+      "origen": "https://www.camarco.org.ar/2026/12/18/indicador-camarco-noviembre-2026/",
+      "contrastado": "miobra.com.ar/indicador-cac (mismos tres valores) y kuben.com.ar (solo el general)",
+      "cargado": "2026-12-28",
+      "nota": "Publicado por CAMARCO el 18/12/2026. Encadena con octubre del Excel: 23884,2 x 1,0159 = 24263,9."
+    }
+  }
+}
