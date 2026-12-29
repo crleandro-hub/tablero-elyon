@@ -1,6 +1,6 @@
 /* -----------------------------------------------------------------
    bcra_cache.js  -  Grupo Elyon  |  Actualizado automaticamente
-   Generado: 2026-12-29T16:00:03   Fuente: API BCRA Estadisticas Monetarias v4.0
+   Generado: 2026-12-29T17:00:03   Fuente: API BCRA Estadisticas Monetarias v4.0
    tamar = serie 44 (TNA, bancos privados)
    badlar = serie 7 (TNA, bancos privados)
    pasiva = serie 12 (TNA, depositos a 30 dias)
@@ -16,5 +16,5 @@ window.BCRA_CACHE = {
   personales: { valor: 62.8, fecha: "2026-12-24" },
   uva: { valor: 2261.23, fecha: "2026-12-29" },
   reservas: { valor: 52676, fecha: "2026-12-23", var30: 6.7, varDia: 1.08 },
-  updated: "2026-12-29T16:00:03"
+  updated: "2026-12-29T17:00:03"
 };
